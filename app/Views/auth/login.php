@@ -491,6 +491,7 @@
                 animation-duration: 0.01ms !important;
                 transition-duration: 0.01ms !important;
             }
+
         }
     </style>
 </head>
@@ -510,6 +511,7 @@
             <button type="button" id="themeToggle" class="theme-btn" aria-label="Ganti tema tampilan terang atau gelap" aria-pressed="false">
                 Mode Gelap
             </button>
+
         </div>
     </header>
 

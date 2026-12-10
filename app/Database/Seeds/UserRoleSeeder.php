@@ -19,7 +19,7 @@ class UserRoleSeeder extends Seeder
             ],
             [
                 'nik'        => '3308090202020002',
-                'nama'       => 'Drs. H. Mulyono (Lurah Bumirejo)',
+                'nama'       => 'Muhammad Nur (Lurah Bumirejo)',
                 'password'   => password_hash('pejabat123', PASSWORD_DEFAULT),
                 'role'       => 'pejabat',
                 'created_at' => date('Y-m-d H:i:s'),

@@ -69,22 +69,33 @@
                 <nav aria-label="Menu aplikasi" class="p-4 space-y-1">
                     <p class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Menu Utama</p>
 
-                    <a href="<?= base_url('agenda') ?>" class="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 <?= $isAgendaIndex ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-800/80' : 'text-slate-200 hover:bg-slate-800 hover:text-white' ?>">
-                        <i class="fa-solid fa-book-open w-5 text-center" aria-hidden="true"></i>
-                        <span>Buku Register Surat</span>
-                    </a>
+                    <?php if ($currentRole !== 'warga'): ?>
+                        <a href="<?= base_url('agenda') ?>" class="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 <?= $isAgendaIndex ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-800/80' : 'text-slate-200 hover:bg-slate-800 hover:text-white' ?>">
+                            <i class="fa-solid fa-book-open w-5 text-center" aria-hidden="true"></i>
+                            <span>Buku Register Surat</span>
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if ($currentRole === 'warga'): ?>
+                        <a href="<?= base_url('riwayat') ?>" class="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 <?= url_is('riwayat*') ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-800/80' : 'text-slate-200 hover:bg-slate-800 hover:text-white' ?>">
+                            <i class="fa-solid fa-clock-rotate-left w-5 text-center" aria-hidden="true"></i>
+                            <span>Riwayat Permohonan</span>
+                        </a>
+                    <?php endif; ?>
 
                     <?php if (in_array($currentRole, ['admin', 'warga'], true)): ?>
-                        <a href="<?= base_url('agenda/tambah') ?>" class="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 <?= $isAgendaCreate ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-800/80' : 'text-slate-200 hover:bg-slate-800 hover:text-white' ?>">
+                        <a href="<?= base_url('agenda/create') ?>" class="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 <?= url_is('agenda/create*') ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-800/80' : 'text-slate-200 hover:bg-slate-800 hover:text-white' ?>">
                             <i class="fa-solid fa-file-pen w-5 text-center" aria-hidden="true"></i>
                             <span><?= $currentRole === 'warga' ? 'Ajukan Surat Baru' : 'Input Register Baru' ?></span>
                         </a>
                     <?php endif; ?>
 
-                    <a href="<?= base_url('agenda/print') ?>" target="_blank" rel="noopener" class="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
-                        <i class="fa-solid fa-print w-5 text-center" aria-hidden="true"></i>
-                        <span>Cetak Register</span>
-                    </a>
+                    <?php if ($currentRole !== 'warga'): ?>
+                        <a href="<?= base_url('agenda/print') ?>" target="_blank" rel="noopener" class="min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+                            <i class="fa-solid fa-print w-5 text-center" aria-hidden="true"></i>
+                            <span>Cetak Register</span>
+                        </a>
+                    <?php endif; ?>
                 </nav>
             </div>
 
@@ -104,6 +115,7 @@
                         <span>Masuk Sistem</span>
                     </a>
                 <?php endif; ?>
+
             </div>
         </aside>
 

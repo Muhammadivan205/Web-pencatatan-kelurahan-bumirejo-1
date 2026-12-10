@@ -90,6 +90,6 @@ class Filters extends BaseFilters
      * @var array<string, array<string, list<string>>>
      */
     public array $filters = [
-        'auth' => ['before' => ['agenda', 'agenda/*']],
+        'auth' => ['before' => ['agenda', 'agenda/*', 'warga', 'warga/*', 'verifikasi-warga', 'surat', 'surat/*', 'monitoring', 'monitoring/*', 'laporan', 'riwayat', 'riwayat/*']],
     ];
 }
